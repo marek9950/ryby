@@ -12,6 +12,7 @@ const AddCatchModal = ({ onClose, onSave }) => {
 
     const [isNewLocation, setIsNewLocation] = useState(false);
     const [isNewFlavor, setIsNewFlavor] = useState(false);
+    const [isNewBaitType, setIsNewBaitType] = useState(false);
     const [loading, setLoading] = useState(false);
 
     const [formData, setFormData] = useState({
@@ -154,7 +155,7 @@ const AddCatchModal = ({ onClose, onSave }) => {
                                     className="input-field"
                                 >
                                     {locations.map(l => <option key={l} value={l} style={{ color: '#000' }}>{l}</option>)}
-                                    <option value="+" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>+ Pridať nové</option>
+                                    <option value="+" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>+ Nové miesto</option>
                                 </select>
                             ) : (
                                 <div style={{ display: 'flex', width: '100%' }}>
@@ -193,13 +194,28 @@ const AddCatchModal = ({ onClose, onSave }) => {
                             <Fish size={18} style={{ opacity: 0.7 }} />
 
                             {/* Typ */}
-                            <select
-                                value={formData.baitType}
-                                onChange={e => setFormData({ ...formData, baitType: e.target.value })}
-                                style={{ background: 'transparent', border: 'none', color: '#fff', flex: 1, fontSize: '0.9rem' }}
-                            >
-                                {baitTypes.map(t => <option key={t} value={t} style={{ color: '#000' }}>{t}</option>)}
-                            </select>
+                            {!isNewBaitType ? (
+                                <select
+                                    value={formData.baitType}
+                                    onChange={e => {
+                                        if (e.target.value === '+') setIsNewBaitType(true);
+                                        else setFormData({ ...formData, baitType: e.target.value });
+                                    }}
+                                    style={{ background: 'transparent', border: 'none', color: '#fff', flex: 1, fontSize: '0.9rem' }}
+                                >
+                                    {baitTypes.map(t => <option key={t} value={t} style={{ color: '#000' }}>{t}</option>)}
+                                    <option value="+" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>+ Nový typ</option>
+                                </select>
+                            ) : (
+                                <div style={{ display: 'flex', flex: 1 }}>
+                                    <input
+                                        type="text" placeholder="Typ..." autoFocus
+                                        onChange={e => setFormData({ ...formData, baitType: e.target.value })}
+                                        style={{ background: 'transparent', border: 'none', color: '#fff', width: '100%', fontSize: '0.9rem' }}
+                                    />
+                                    <button type="button" onClick={() => setIsNewBaitType(false)} style={{ background: 'none', border: 'none', color: 'red' }}><X size={18} /></button>
+                                </div>
+                            )}
 
                             <span style={{ color: 'var(--text-muted)' }}>-</span>
 
@@ -214,7 +230,7 @@ const AddCatchModal = ({ onClose, onSave }) => {
                                     style={{ background: 'transparent', border: 'none', color: '#fff', flex: 1, fontSize: '0.9rem' }}
                                 >
                                     {baitFlavors.map(f => <option key={f} value={f} style={{ color: '#000' }}>{f}</option>)}
-                                    <option value="+" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>+ Nová</option>
+                                    <option value="+" style={{ color: 'var(--primary)', fontWeight: 'bold' }}>+ Nová príchuť</option>
                                 </select>
                             ) : (
                                 <div style={{ display: 'flex', flex: 1 }}>
